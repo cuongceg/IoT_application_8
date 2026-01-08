@@ -47,6 +47,11 @@ class UserController {
         try {
             //Cập nhật theo id của bản ghi trong collection
             const { id } = req.params;
+            const userId = req.user.userId;
+            console.log('Authenticated userId:', userId, id);
+            if (userId !== id && req.user.role !== 'admin') {
+                return res.status(403).json({ message: 'Forbidden' });
+            }
             const updates = req.body;
             // trả về bản ghi đã được cập nhật
             const updatedUser = await user.findOneAndUpdate({ _id: id }, updates, { new: true });
